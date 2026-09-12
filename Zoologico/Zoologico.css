@@ -2,11 +2,11 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: green;
+    background-color: #f0f8ff; /* Alterado para um fundo claro e suave */
 }
 
 header {
-    background-color: gr;
+    background-color: #228B22; /* Corrigido de 'gr' para um verde válido (ForestGreen) */
     color: #fff;
     padding: 1em 0;
     text-align: center;
@@ -25,22 +25,31 @@ nav ul li {
 nav ul li a {
     color: #fff;
     text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
 }
 
 section {
     padding: 2em;
-    margin: 1em 0;
+    margin: 2em auto;
+    max-width: 900px; /* Limita a largura para melhor leitura em telas grandes */
     background-color: #fff;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 h2 {
-    color: #333;
+    color: #228B22;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
 }
 
 h3 {
     color: #555;
+    margin-top: 1.5em;
 }
 
 img {
@@ -48,11 +57,47 @@ img {
     height: auto;
     display: block;
     margin: 1em 0;
+    border-radius: 8px; /* Adiciona bordas arredondadas nas imagens */
 }
 
 footer {
     text-align: center;
     padding: 1em 0;
-    background-color: green;
+    background-color: #228B22;
     color: #fff;
+}
+
+/* 1. Rolagem Suave para os links do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. Efeito de elevação nos cards das seções */
+section {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 3. Efeito de Zoom nas imagens dos animais sem sair do quadro */
+/* Para isso funcionar perfeitamente, o ideal seria colocar cada <img> dentro de uma <div class="imagem-container"> com overflow: hidden */
+img {
+    transition: transform 0.4s ease;
+}
+
+img:hover {
+    transform: scale(1.03);
+}
+
+/* 4. Animação de entrada (Fade In) quando a página carrega */
+body {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
